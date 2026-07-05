@@ -1,0 +1,47 @@
+<h2>Gestion des comptes</h2>
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card"><div class="card-body">
+      <h5>Nouveau compte</h5>
+      <form (ngSubmit)="save()">
+        <select class="form-select mb-2" [(ngModel)]="form.customerId" name="customerId" required>
+          <option [ngValue]="0" disabled>Client</option>
+          @for (c of customers; track c.id) { <option [ngValue]="c.id">{{ c.name }}</option> }
+        </select>
+        <select class="form-select mb-2" [(ngModel)]="form.type" name="type">
+          <option value="CURRENT">Compte courant</option>
+          <option value="SAVING">Compte epargne</option>
+        </select>
+        <input type="number" class="form-control mb-2" placeholder="Solde initial" [(ngModel)]="form.balance" name="balance">
+        @if (form.type === 'CURRENT') {
+          <input type="number" class="form-control mb-2" placeholder="Decouvert" [(ngModel)]="form.overDraft" name="overDraft">
+        } @else {
+          <input type="number" class="form-control mb-2" placeholder="Taux interet" [(ngModel)]="form.interestRate" name="interestRate">
+        }
+        <button class="btn btn-primary" type="submit">Creer</button>
+      </form>
+    </div></div>
+  </div>
+  <div class="col-md-8">
+    <div class="input-group mb-3">
+      <input class="form-control" placeholder="Rechercher par ID compte..." [(ngModel)]="keyword" name="keyword">
+      <button class="btn btn-outline-primary" (click)="load()">Rechercher</button>
+    </div>
+    <table class="table table-hover">
+      <thead><tr><th>ID</th><th>Compte</th><th>Type</th><th>Client</th><th>Solde</th><th>Statut</th><th>Cree par</th><th></th></tr></thead>
+      <tbody>
+        @for (a of accounts; track a.id) {
+          <tr>
+            <td>{{ a.id }}</td><td>{{ a.accountId }}</td><td>{{ a.type }}</td><td>{{ a.customerName }}</td>
+            <td>{{ a.balance | number:'1.2-2' }}</td><td>{{ a.status }}</td><td>{{ a.createdBy }}</td>
+            <td>
+              <button class="btn btn-sm btn-success me-1" (click)="activate(a.id!)">Activer</button>
+              <button class="btn btn-sm btn-warning me-1" (click)="suspend(a.id!)">Suspendre</button>
+              <button class="btn btn-sm btn-danger" (click)="remove(a.id!)">Del</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+<h2>Mon profil</h2>
+<p>Utilisateur connecte : <strong>{{ auth.currentUser() }}</strong></p>
+<p>Roles : {{ auth.roles().join(', ') }}</p>
+
+<div class="card col-md-6"><div class="card-body">
+  <h5>Changer le mot de passe</h5>
+  @if (message) { <div class="alert alert-info">{{ message }}</div> }
+  <input type="password" class="form-control mb-2" placeholder="Mot de passe actuel" [(ngModel)]="currentPassword" name="current">
+  <input type="password" class="form-control mb-2" placeholder="Nouveau mot de passe" [(ngModel)]="newPassword" name="new">
+  <button class="btn btn-primary" (click)="changePassword()">Mettre a jour</button>
+</div></div>

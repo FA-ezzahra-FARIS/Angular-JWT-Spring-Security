@@ -1,0 +1,34 @@
+<h2>Gestion des utilisateurs</h2>
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card"><div class="card-body">
+      <h5>Nouvel utilisateur</h5>
+      <input class="form-control mb-2" placeholder="Username" [(ngModel)]="form.username" name="username">
+      <input class="form-control mb-2" placeholder="Email" [(ngModel)]="form.email" name="email">
+      <input type="password" class="form-control mb-2" placeholder="Mot de passe" [(ngModel)]="form.password" name="password">
+      <select class="form-select mb-2" [(ngModel)]="form.roles![0]" name="role">
+        <option value="USER">USER</option>
+        <option value="ADMIN">ADMIN</option>
+      </select>
+      <button class="btn btn-primary" (click)="save()">Creer</button>
+    </div></div>
+  </div>
+  <div class="col-md-8">
+    <table class="table">
+      <thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Roles</th><th>Actif</th><th></th></tr></thead>
+      <tbody>
+        @for (u of users; track u.id) {
+          <tr>
+            <td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.email }}</td>
+            <td>{{ u.roles?.join(', ') }}</td>
+            <td>{{ u.enabled ? 'Oui' : 'Non' }}</td>
+            <td>
+              <button class="btn btn-sm btn-warning me-1" (click)="toggleEnabled(u)">Toggle</button>
+              <button class="btn btn-sm btn-danger" (click)="remove(u.id!)">Del</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

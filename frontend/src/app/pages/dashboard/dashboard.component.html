@@ -1,0 +1,30 @@
+<h2>Dashboard</h2>
+@if (stats) {
+  <div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h6>Clients</h6><h3>{{ stats.totalCustomers }}</h3></div></div></div>
+    <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h6>Comptes</h6><h3>{{ stats.totalAccounts }}</h3></div></div></div>
+    <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h6>Operations</h6><h3>{{ stats.totalOperations }}</h3></div></div></div>
+    <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h6>Solde total</h6><h3>{{ stats.totalBalance | number:'1.0-0' }} MAD</h3></div></div></div>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-5">
+      <div class="card"><div class="card-body">
+        <h5>Repartition des comptes</h5>
+        <canvas #accountsChart height="200"></canvas>
+      </div></div>
+    </div>
+    <div class="col-md-7">
+      <div class="card"><div class="card-body">
+        <h5>Operations par mois</h5>
+        <canvas #operationsChart height="200"></canvas>
+      </div></div>
+    </div>
+  </div>
+  <div class="row mt-3">
+    <div class="col-md-6">
+      <div class="alert alert-info">Debits: {{ stats.debitCount }} | Credits: {{ stats.creditCount }}</div>
+    </div>
+  </div>
+} @else {
+  <p>Chargement...</p>
+}

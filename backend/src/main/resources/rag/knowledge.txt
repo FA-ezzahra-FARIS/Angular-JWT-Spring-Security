@@ -1,0 +1,21 @@
+# Base de connaissances bancaire - TP05
+
+Un compte courant (CURRENT) permet des operations de debit et credit avec un decouvert autorise configurable. Le decouvert represente le montant negatif maximum autorise sur le compte.
+
+Un compte epargne (SAVING) genere des interets selon un taux configurable. Les retraits importants peuvent etre soumis a des regles specifiques selon la banque.
+
+Les operations bancaires sont de type DEBIT (retrait, paiement) ou CREDIT (depot, virement entrant). Chaque operation met a jour le solde du compte concerne.
+
+Un compte passe par les statuts CREATED, ACTIVATED et SUSPENDED. Seuls les comptes ACTIVATED peuvent recevoir des operations.
+
+Chaque client possede un nom et un email unique. Un client peut detenir plusieurs comptes bancaires de types differents.
+
+L'application TP05 enregistre l'utilisateur authentifie (createdBy) pour chaque client, compte et operation creee, garantissant la tracabilite des actions.
+
+Les utilisateurs de l'application disposent de roles ADMIN ou USER. Les administrateurs gerent les comptes utilisateurs et accedent a la console H2.
+
+Pour changer son mot de passe, l'utilisateur doit fournir son mot de passe actuel et un nouveau mot de passe d'au moins 4 caracteres.
+
+Le dashboard affiche le nombre de clients, comptes, operations, le solde total, la repartition par type de compte et l'evolution mensuelle des operations.
+
+Le chatbot AI utilise la technologie RAG (Retrieval Augmented Generation) pour repondre aux questions sur les services bancaires en s'appuyant sur une base de connaissances.

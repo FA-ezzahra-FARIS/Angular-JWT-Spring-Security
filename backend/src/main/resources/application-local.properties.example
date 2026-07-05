@@ -1,0 +1,4 @@
+# Copier ce fichier en application-local.properties (ignore par git)
+OPENAI_API_KEY=sk-proj-...
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_BOT_USERNAME=

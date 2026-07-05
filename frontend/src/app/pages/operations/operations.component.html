@@ -1,0 +1,38 @@
+<h2>Operations bancaires</h2>
+@if (message) { <div class="alert alert-info">{{ message }}</div> }
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card"><div class="card-body">
+      <h5>Nouvelle operation</h5>
+      <select class="form-select mb-2" [(ngModel)]="selectedAccountId" (ngModelChange)="loadOperations()" name="account">
+        @for (a of accounts; track a.id) {
+          <option [ngValue]="a.id">{{ a.accountId }} - {{ a.customerName }}</option>
+        }
+      </select>
+      <select class="form-select mb-2" [(ngModel)]="form.type" name="type">
+        <option value="CREDIT">CREDIT</option>
+        <option value="DEBIT">DEBIT</option>
+      </select>
+      <input type="number" class="form-control mb-2" placeholder="Montant" [(ngModel)]="form.amount" name="amount">
+      <input class="form-control mb-2" placeholder="Description" [(ngModel)]="form.description" name="description">
+      <button class="btn btn-primary" (click)="save()">Executer</button>
+    </div></div>
+  </div>
+  <div class="col-md-8">
+    <table class="table table-striped">
+      <thead><tr><th>Date</th><th>Type</th><th>Montant</th><th>Description</th><th>Cree par</th></tr></thead>
+      <tbody>
+        @for (op of operations; track op.id) {
+          <tr>
+            <td>{{ op.operationDate | date:'short' }}</td>
+            <td>{{ op.type }}</td>
+            <td>{{ op.amount | number:'1.2-2' }}</td>
+            <td>{{ op.description }}</td>
+            <td>{{ op.createdBy }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

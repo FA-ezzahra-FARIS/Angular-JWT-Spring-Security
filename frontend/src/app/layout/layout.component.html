@@ -1,0 +1,23 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/dashboard">TP05 Banking</a>
+    <div class="collapse navbar-collapse show">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" routerLink="/dashboard" routerLinkActive="active">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/customers" routerLinkActive="active">Clients</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/accounts" routerLinkActive="active">Comptes</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/operations" routerLinkActive="active">Operations</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/chat" routerLinkActive="active">Chatbot AI</a></li>
+        @if (auth.isAdmin()) {
+          <li class="nav-item"><a class="nav-link" routerLink="/users" routerLinkActive="active">Utilisateurs</a></li>
+        }
+        <li class="nav-item"><a class="nav-link" routerLink="/profile" routerLinkActive="active">Profil</a></li>
+      </ul>
+      <span class="navbar-text text-white me-3">{{ auth.currentUser() }}</span>
+      <button class="btn btn-outline-light btn-sm" (click)="logout()">Deconnexion</button>
+    </div>
+  </div>
+</nav>
+<main class="container py-4">
+  <router-outlet />
+</main>

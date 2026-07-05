@@ -1,0 +1,19 @@
+<h2>Chatbot AI (RAG)</h2>
+<p class="text-muted">Posez des questions sur les comptes, operations ou statistiques bancaires.</p>
+
+<div class="chat-box border rounded p-3 mb-3">
+  @for (item of history; track $index) {
+    <div class="mb-2" [class.text-end]="item.role === 'user'">
+      <span class="badge" [class.bg-primary]="item.role === 'user'" [class.bg-secondary]="item.role === 'bot'">
+        {{ item.role === 'user' ? 'Vous' : 'Assistant' }}
+      </span>
+      <div class="mt-1">{{ item.text }}</div>
+    </div>
+  }
+  @if (loading) { <div class="text-muted">Assistant en train de repondre...</div> }
+</div>
+
+<div class="input-group">
+  <input class="form-control" placeholder="Votre question..." [(ngModel)]="message" (keyup.enter)="send()" name="message">
+  <button class="btn btn-primary" (click)="send()" [disabled]="loading">Envoyer</button>
+</div>
